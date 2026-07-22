@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.local
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+*.log
+.vscode/
+.idea/
+fasalguard.db
