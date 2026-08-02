@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { fetchUsers, createUser, updateUserRole, toggleUserStatus, resetUserPasswordAdmin } from '../api';
-import { Shield, User, Key, CheckCircle, XCircle, Plus, Spinner, Search } from './Icon';
+import { fetchUsers, createUser, updateUserRole, toggleUserStatus, resetUserPasswordAdmin, deleteUser } from '../api';
+import { Shield, User, Key, CheckCircle, XCircle, Plus, Spinner, Search, Trash2 } from './Icon';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function UserManagement({ toast }) {
@@ -83,6 +83,19 @@ export default function UserManagement({ toast }) {
       toast.success('Password reset successfully');
     } catch (err) {
       toast.error('Failed to reset password');
+    }
+    setActionLoading(null);
+  };
+
+  const handleDeleteUser = async (userId) => {
+    if (!window.confirm("Are you sure you want to delete this user? This action cannot be undone.")) return;
+    setActionLoading(`delete-${userId}`);
+    try {
+      await deleteUser(userId);
+      toast.success('User deleted successfully');
+      loadUsers();
+    } catch (err) {
+      toast.error(err.response?.data?.detail || 'Failed to delete user');
     }
     setActionLoading(null);
   };
@@ -232,6 +245,14 @@ export default function UserManagement({ toast }) {
                               title={u.is_active ? 'Suspend User' : 'Reactivate User'}
                             >
                               {u.is_active ? <XCircle size={14} /> : <CheckCircle size={14} />}
+                            </button>
+                            <button
+                              onClick={() => handleDeleteUser(u.id)}
+                              disabled={actionLoading === `delete-${u.id}`}
+                              className="btn btn-ghost w-8 h-8 p-0 flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-[var(--danger-soft)]"
+                              title="Delete User"
+                            >
+                              <Trash2 size={14} />
                             </button>
                           </div>
                         </td>

@@ -372,3 +372,27 @@ async def reset_user_password(
     target_user.hashed_password = hash_password(reset_in.new_password)
     await db.commit()
     return {"message": "Password reset successfully"}
+
+@router.delete("/users/{user_id}")
+async def delete_user(
+    user_id: str,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_role(["SUPER_ADMIN"]))
+):
+    try:
+        user_uuid = uuid.UUID(user_id)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid UUID")
+        
+    stmt = select(User).filter(User.id == user_uuid)
+    res = await db.execute(stmt)
+    target_user = res.scalar_one_or_none()
+    if not target_user:
+        raise HTTPException(status_code=404, detail="User not found")
+        
+    if target_user.id == current_user.id:
+        raise HTTPException(status_code=400, detail="Cannot delete your own account")
+        
+    await db.delete(target_user)
+    await db.commit()
+    return {"message": "User deleted successfully"}

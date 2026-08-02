@@ -95,6 +95,7 @@ export const createUser = (data) => axios.post(`${BASE}/api/auth/users`, data).t
 export const updateUserRole = (userId, role) => axios.put(`${BASE}/api/auth/users/${userId}/role`, { role }).then(r => r.data)
 export const toggleUserStatus = (userId, is_active) => axios.put(`${BASE}/api/auth/users/${userId}/status`, { is_active }).then(r => r.data)
 export const resetUserPasswordAdmin = (userId, new_password) => axios.put(`${BASE}/api/auth/users/${userId}/reset-password`, { new_password }).then(r => r.data)
+export const deleteUser = (userId) => axios.delete(`${BASE}/api/auth/users/${userId}`).then(r => r.data)
 
 export const fetchPlots = () => axios.get(`${BASE}/api/plots`).then(r => r.data)
 export const fetchAssessments = () => axios.get(`${BASE}/api/assessments`).then(r => r.data)

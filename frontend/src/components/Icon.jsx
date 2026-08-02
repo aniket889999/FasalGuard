@@ -77,7 +77,8 @@ export {
   Command,
   Box,
   Briefcase,
-  LogOut
+  LogOut,
+  Trash2
 } from 'lucide-react'
 
 export function Spinner({ size = 14 }) {

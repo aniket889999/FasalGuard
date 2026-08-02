@@ -29,7 +29,7 @@ const UserManagement = lazy(() => import('./components/UserManagement'));
 const EnterpriseAdminPage = lazy(() => import('./components/EnterpriseAdminPage'));
 const BatchAssessmentPage = lazy(() => import('./components/BatchAssessmentPage'));
 const NotificationCenter = lazy(() => import('./components/NotificationCenter'));
-const AssessmentsTable = lazy(() => import('./components/AssessmentsTable'));
+const InsightsPanel = lazy(() => import('./components/InsightsPanel'));
 const AssessmentPanel = lazy(() => import('./components/AssessmentPanel'));
 const IrrigationPanel = lazy(() => import('./components/IrrigationPanel'));
 
@@ -280,8 +280,8 @@ export default function App() {
                     </div>
                   )}
                   {activeTab === PAGE_IDS.ANALYTICS && (
-                    <div className="h-full rounded-xl overflow-hidden shadow-sm">
-                      <AssessmentsTable assessments={assessments} plots={plots} />
+                    <div className="h-full rounded-xl overflow-hidden shadow-sm bg-[var(--bg-card)] p-4">
+                      <InsightsPanel plots={plots} assessments={assessments} />
                     </div>
                   )}
                   {activeTab === PAGE_IDS.USER_MANAGEMENT && <UserManagement toast={toast} />}
